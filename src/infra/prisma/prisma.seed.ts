@@ -1,0 +1,26 @@
+import { PrismaClient } from '@prisma/client'
+
+import { plans } from './data'
+
+const prisma = new PrismaClient()
+
+async function main() {
+	try {
+		console.log('Seeding database')
+
+		// Clear existing data
+		await prisma.plan.deleteMany()
+
+		// Seed plans data
+		await prisma.plan.createMany({
+			data: plans
+		})
+
+		console.log('Seeding finished')
+	} catch (error) {
+		console.log(error)
+		throw new Error('Failed to seed the database')
+	}
+}
+
+main()
